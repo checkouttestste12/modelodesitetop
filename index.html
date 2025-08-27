@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Auto Peças Online - Peças Originais Hyundai e Kia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/1357/1357643.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+    :root {
+      --grad-1: #0ea5e9; /* sky-500 */
+      --grad-2: #7c3aed; /* violet-600 */
+      --accent: #22d3ee; /* cyan-400 */
+    }
+    html, body { height: 100%; }
+    body { font-family: 'Inter', sans-serif; background: radial-gradient(1200px 800px at 10% -10%, rgba(34,211,238,0.15), transparent 60%), radial-gradient(800px 600px at 100% 0%, rgba(124,58,237,0.18), transparent 60%), linear-gradient(135deg, #0b1020 0%, #0b1530 100%); color: #0b1020; }
+    .glass {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+    }
+    .hero-overlay {
+      background-image:
+        linear-gradient(rgba(14, 165, 233, 0.35), rgba(124, 58, 237, 0.45)),
+        url('https://cdn.mos.cms.futurecdn.net/qKyxmFKgjCnVkzqLnJhZG9.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .tag {
+      background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
+    }
+    .cta {
+      background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
+      box-shadow: 0 10px 30px rgba(14,165,233,0.35);
+    }
+    .cta:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.8);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.14);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,0.28);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .section-title {
+      background: linear-gradient(90deg, #ffffff, #a5b4fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .divider {
+      height: 3px;
+      width: 88px;
+      background: linear-gradient(90deg, var(--grad-1), var(--grad-2));
+      border-radius: 999px;
+      margin: 10px auto 0;
+    }
+    .shadow-soft { box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+    .wave-bottom {
+      position: absolute; left: 0; right: 0; bottom: -1px; pointer-events: none;
+    }
+    /* Product image fit */
+    .product-image { width: 100%; height: 100%; object-fit: cover; }
+    /* Smooth hover lift */
+    .lift { transition: transform .25s ease; }
+    .lift:hover { transform: translateY(-4px); }
+  </style>
+</head>
+<body class="text-white">
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="glass mt-4 rounded-2xl px-5 py-3 flex items-center justify-between shadow-soft">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl tag flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="2" d="M3 12l2-2 4 4L21 4" />
+              <path stroke-width="2" d="M21 12v7a2 2 0 0 1-2 2H5l-2 2v-9" />
+            </svg>
+          </div>
+          <span class="font-extrabold text-lg tracking-tight">Auto Peças Online</span>
+        </div>
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#home" class="hover:opacity-80">Início</a>
+          <a href="#products" class="hover:opacity-80">Produtos</a>
+          <a href="#gallery" class="hover:opacity-80">Galeria</a>
+          <a href="#reviews" class="hover:opacity-80">Avaliações</a>
+          <a href="#catalog" class="hover:opacity-80">Catálogo</a>
+        </nav>
+        <div class="hidden md:flex items-center gap-3">
+          <a href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20falar%20com%20a%20Auto%20Peças%20Online!" target="_blank" class="px-4 py-2 rounded-xl btn-ghost lift">WhatsApp</a>
+          <a href="#products" class="px-4 py-2 rounded-xl cta lift">Ver Produtos</a>
+        </div>
+        <button id="menuBtn" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl glass hover:opacity-90 focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden mt-2 px-5">
+      <div class="glass max-w-7xl mx-auto rounded-2xl px-5 py-4 space-y-3 shadow-soft">
+        <a href="#home" class="block py-2">Início</a>
+        <a href="#products" class="block py-2">Produtos</a>
+        <a href="#gallery" class="block py-2">Galeria</a>
+        <a href="#reviews" class="block py-2">Avaliações</a>
+        <a href="#catalog" class="block py-2">Catálogo</a>
+        <a href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20falar%20com%20a%20Auto%20Peças%20Online!" target="_blank" class="block py-2">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero (mantendo a imagem onde está “Online Auto Peças”) -->
+  <section id="home" class="relative pt-36 md:pt-40 pb-24">
+    <div class="absolute inset-0 hero-overlay"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(800px 500px at 70% 10%, rgba(255,255,255,0.1), transparent 55%);"></div>
+    <div class="relative max-w-7xl mx-auto px-5">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full tag mb-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-white">Peças Originais</span>
+          </div>
+          <h1 class="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-md">
+            Auto Peças Online
+          </h1>
+          <p class="mt-5 text-white/90 text-lg md:text-xl leading-relaxed">
+            Hyundai e Kia com qualidade garantida, preço justo e atendimento profissional.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#products" class="px-6 py-3 rounded-xl cta font-semibold">Ver produtos</a>
+            <a href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20conhecer%20os%20produtos%20da%20Auto%20Peças%20Online." target="_blank" class="px-6 py-3 rounded-xl btn-ghost font-semibold">Fale conosco</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Wave -->
+    <svg class="wave-bottom" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <path fill="#0b1530" fill-opacity="1" d="M0,128L48,138.7C96,149,192,171,288,160C384,149,480,107,576,96C672,85,768,107,864,112C960,117,1056,107,1152,90.7C1248,75,1344,53,1392,42.7L1440,32L1440,180L1392,180C1344,180,1248,180,1152,180C1056,180,960,180,864,180C768,180,672,180,576,180C480,180,384,180,288,180C192,180,96,180,48,180L0,180Z"></path>
+    </svg>
+  </section>
+
+  <!-- Destaques -->
+  <section class="py-16" style="background: linear-gradient(180deg,#0b1530 0%, #0b1b3f 100%);">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-10">
+        <h2 class="section-title text-3xl md:text-4xl font-extrabold">Por que escolher a gente?</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-lg tag flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="2" d="M9 12l2 2 4-4M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-lg">Peças Originais</h3>
+          <p class="text-white/80 mt-2">Garantia e qualidade Hyundai e Kia.</p>
+        </div>
+        <div class="card rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-lg tag flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="2" d="M12 8v8m-4-4h8" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-lg">Preço Justo</h3>
+          <p class="text-white/80 mt-2">Condições vantajosas e ofertas reais.</p>
+        </div>
+        <div class="card rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-lg tag flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="2" d="M12 6v6l4 2" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-lg">Atendimento ágil</h3>
+          <p class="text-white/80 mt-2">Respostas rápidas pelo WhatsApp.</p>
+        </div>
+        <div class="card rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-lg tag flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-lg">Garantia total</h3>
+          <p class="text-white/80 mt-2">Tranquilidade do começo ao fim.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section id="products" class="py-16" style="background: linear-gradient(180deg,#0b1b3f 0%, #0b204d 100%);">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <h2 class="section-title text-3xl md:text-4xl font-extrabold">Produtos em destaque</h2>
+          <div class="divider"></div>
+        </div>
+        <a href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20consultar%20a%20disponibilidade%20de%20peças%20para%20meu%20veículo." target="_blank" class="px-5 py-3 rounded-xl cta font-semibold lift">Consultar disponibilidade</a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Velas Iridium -->
+        <div class="card rounded-2xl overflow-hidden lift">
+          <div class="relative h-48">
+            <img src="https://quatrorodas.abril.com.br/wp-content/uploads/2017/02/ngk-spark-plugs.jpg?crop=1&resize=1212,909" alt="Velas Iridium" class="product-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+            <span class="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full tag">Destaque</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Velas Iridium</h3>
+            <p class="text-white/80 text-sm mt-1">Alta performance com tecnologia de irídio.</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="font-bold text-sky-300">R$ 580,90</span>
+              <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20as%20Velas%20Iridium." class="px-3 py-1 rounded-lg cta text-sm">Ver detalhes</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coxim de Motor -->
+        <div class="card rounded-2xl overflow-hidden lift">
+          <div class="relative h-48">
+            <img src="https://cpfabbri.com.br/wp-content/uploads/2023/11/nb38003.jpg" alt="Coxim de Motor" class="product-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Coxim de Motor</h3>
+            <p class="text-white/80 text-sm mt-1">Original Hyundai e Kia com alta durabilidade.</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="font-bold text-sky-300">R$ 498,90</span>
+              <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Coxim%20de%20Motor." class="px-3 py-1 rounded-lg cta text-sm">Ver detalhes</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pastilha de Freio -->
+        <div class="card rounded-2xl overflow-hidden lift">
+          <div class="relative h-48">
+            <img src="https://a-static.mlcdn.com.br/1500x1500/pastilha-de-freio-hb20-hb20s-1-6-2020-a-2025-hb20-1-0-turbo-dianteira-original-bosch/almatrade/bb6002/126a2e48a6412371d1a6ba0637aaf4c3.jpeg" alt="Pastilha de Freio" class="product-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Pastilha de Freio</h3>
+            <p class="text-white/80 text-sm mt-1">Mais segurança e desempenho no dia a dia.</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="font-bold text-sky-300">R$ 349,90</span>
+              <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20a%20Pastilha%20de%20Freio." class="px-3 py-1 rounded-lg cta text-sm">Ver detalhes</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Amortecedor -->
+        <div class="card rounded-2xl overflow-hidden lift">
+          <div class="relative h-48">
+            <img src="https://cdn.awsli.com.br/2500x2500/1926/1926218/produto/256638427/01-par-amortecedor-dianteiro-traseiro-kayaba-hyundai-hb20-2012-a-2019-ps221z3paf.jpg" alt="Amortecedor" class="product-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Amortecedor</h3>
+            <p class="text-white/80 text-sm mt-1">Conforto, estabilidade e durabilidade.</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="font-bold text-sky-300">R$ 578,90</span>
+              <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Amortecedor." class="px-3 py-1 rounded-lg cta text-sm">Ver detalhes</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Para-choque Dianteiro HB20 -->
+        <div class="card rounded-2xl overflow-hidden lift sm:col-span-2">
+          <div class="relative h-48">
+            <img src="https://http2.mlstatic.com/D_NQ_NP_795856-MLB74341580686_022024-O-parachoque-dianteiro-hb20-2012-2015-liso-original.webp" alt="Para-choque Dianteiro HB20" class="product-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+            <span class="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full tag">Novo</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Para-choque Dianteiro HB20</h3>
+            <p class="text-white/80 text-sm mt-1">Para-choque dianteiro original Hyundai HB20 2012-2015.</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="font-bold text-sky-300">R$ 1.098,90</span>
+              <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Para-choque%20Dianteiro%20HB20." class="px-3 py-1 rounded-lg cta text-sm">Ver detalhes</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Para-choque Traseiro HB20 -->
+        <div class="card rounded-2xl overflow-hidden lift">
+          <div class="relative h-48">
+            <img src="https://http2.mlstatic.com/D_NQ_NP_687339-MLB50525816940_062022-O-parachoque-traseiro-hb20-2012-2015-original.webp" alt="Para-choque Traseiro HB20" class="product-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Para-choque Traseiro HB20</h3>
+            <p class="text-white/80 text-sm mt-1">Para-choque traseiro original Hyundai HB20 2012-2015.</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="font-bold text-sky-300">R$ 1.050,90</span>
+              <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Para-choque%20Traseiro%20HB20." class="px-3 py-1 rounded-lg cta text-sm">Ver detalhes</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Para-choque Creta -->
+        <div class="card rounded-2xl overflow-hidden lift">
+          <div class="relative h-48">
+            <img src="https://http2.mlstatic.com/D_NQ_NP_888529-MLB75439072752_042024-O-para-choque-dianteiro-creta-20172019-hyundai.webp" alt="Para-choque Creta" class="product-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Para-choque Creta</h3>
+            <p class="text-white/80 text-sm mt-1">Para-choque dianteiro original Hyundai Creta 2017-2020.</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="font-bold text-sky-300">R$ 1.390,10</span>
+              <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Para-choque%20Creta." class="px-3 py-1 rounded-lg cta text-sm">Ver detalhes</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bicos Injetores -->
+        <div class="card rounded-2xl overflow-hidden lift">
+          <div class="relative h-48">
+            <img src="https://i.ibb.co/GfRZFpb2/bico-injetor.jpg" alt="Bicos Injetores" class="product-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+            <span class="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full tag">Original</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Bicos Injetores</h3>
+            <p class="text-white/80 text-sm mt-1">Bicos injetores originais Hyundai e Kia, alta precisão.</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="font-bold text-sky-300">R$ 680,90</span>
+              <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20os%20Bicos%20Injetores." class="px-3 py-1 rounded-lg cta text-sm">Ver detalhes</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kit Corrente Distribuição -->
+        <div class="card rounded-2xl overflow-hidden lift sm:col-span-2">
+          <div class="relative h-48">
+            <img src="https://i.ibb.co/RpysZbcs/Kit-corrente-distribui-o.jpg" alt="Kit Corrente Distribuição" class="product-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+            <span class="absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full tag">Kit Completo</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Kit Corrente Distribuição</h3>
+            <p class="text-white/80 text-sm mt-1">Kit completo corrente distribuição original Hyundai.</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="font-bold text-sky-300">R$ 1.280,90</span>
+              <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Kit%20Corrente%20Distribuição." class="px-3 py-1 rounded-lg cta text-sm">Ver detalhes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-white/70 text-sm mt-6">Valores e disponibilidade sujeitos a atualização. Chame no WhatsApp para confirmar.</p>
+    </div>
+  </section>
+
+  <!-- Galeria -->
+  <section id="gallery" class="py-16" style="background: linear-gradient(180deg,#0b204d 0%, #0b255b 100%);">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-10">
+        <h2 class="section-title text-3xl md:text-4xl font-extrabold">Nossa Galeria</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card rounded-2xl overflow-hidden cursor-pointer" onclick="openModal('modal1')">
+          <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80" alt="Loja Auto Peças Online" class="w-full h-60 object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+        </div>
+        <div class="card rounded-2xl overflow-hidden cursor-pointer" onclick="openModal('modal2')">
+          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1200&q=80" alt="Peças Originais" class="w-full h-60 object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+        </div>
+        <div class="card rounded-2xl overflow-hidden cursor-pointer" onclick="openModal('modal3')">
+          <img src="https://s2.glbimg.com/LKolIV6iTj6M7nPGULlRsOSwgfo=/s.glbimg.com/jo/g1/f/original/2013/12/04/kia-soul_2014_1600x1200_wallpaper_0f.jpg" alt="Kia Soul 2014" class="w-full h-60 object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+        </div>
+      </div>
+    </div>
+
+    <!-- Modais -->
+    <div id="modal1" class="fixed inset-0 hidden items-center justify-center z-[60]">
+      <div class="absolute inset-0 bg-black/80" onclick="closeModal('modal1')"></div>
+      <div class="relative max-w-5xl mx-auto p-4">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1600&q=80" alt="Loja Auto Peças Online" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+        <button class="absolute top-3 right-3 bg-white/10 hover:bg-white/20 rounded-full w-10 h-10 flex items-center justify-center" onclick="closeModal('modal1')">✕</button>
+      </div>
+    </div>
+    <div id="modal2" class="fixed inset-0 hidden items-center justify-center z-[60]">
+      <div class="absolute inset-0 bg-black/80" onclick="closeModal('modal2')"></div>
+      <div class="relative max-w-5xl mx-auto p-4">
+        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=80" alt="Peças Originais" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+        <button class="absolute top-3 right-3 bg-white/10 hover:bg-white/20 rounded-full w-10 h-10 flex items-center justify-center" onclick="closeModal('modal2')">✕</button>
+      </div>
+    </div>
+    <div id="modal3" class="fixed inset-0 hidden items-center justify-center z-[60]">
+      <div class="absolute inset-0 bg-black/80" onclick="closeModal('modal3')"></div>
+      <div class="relative max-w-5xl mx-auto p-4">
+        <img src="https://s2.glbimg.com/LKolIV6iTj6M7nPGULlRsOSwgfo=/s.glbimg.com/jo/g1/f/original/2013/12/04/kia-soul_2014_1600x1200_wallpaper_0f.jpg" alt="Kia Soul 2014" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+        <button class="absolute top-3 right-3 bg-white/10 hover:bg-white/20 rounded-full w-10 h-10 flex items-center justify-center" onclick="closeModal('modal3')">✕</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avaliações -->
+  <section id="reviews" class="py-16" style="background: linear-gradient(180deg,#0b255b 0%, #0b2b6b 100%);">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-10">
+        <h2 class="section-title text-3xl md:text-4xl font-extrabold">Avaliações dos Clientes</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 12 avaliações (6 originais + 6 novas) -->
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Excelente atendimento! Comprei velas de ignição para meu HB20 e chegaram rapidamente. Peças originais com preço justo. Recomendo!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-sky-500 flex items-center justify-center font-bold">M</div>
+            <div>
+              <p class="font-semibold">Marcos Silva</p>
+              <p class="text-white/70 text-sm">Cliente desde 2022</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Precisava de pastilhas de freio urgente para minha Creta. O atendimento foi perfeito, peça original e entrega no prazo. Muito satisfeita!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-pink-500 flex items-center justify-center font-bold">A</div>
+            <div>
+              <p class="font-semibold">Ana Costa</p>
+              <p class="text-white/70 text-sm">Cliente desde 2021</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Melhor loja de peças da região! Sempre encontro o que preciso para meu Sportage. Preços competitivos e qualidade garantida."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-green-500 flex items-center justify-center font-bold">R</div>
+            <div>
+              <p class="font-semibold">Roberto Lima</p>
+              <p class="text-white/70 text-sm">Cliente desde 2020</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Atendimento nota 10! Compramos amortecedores para nosso Tucson e a diferença foi incrível. Equipe muito profissional."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-blue-500 flex items-center justify-center font-bold">C</div>
+            <div>
+              <p class="font-semibold">Carlos Mendes</p>
+              <p class="text-white/70 text-sm">Cliente desde 2019</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Já sou cliente há anos e nunca me decepcionei. Peças originais, preços justos e entrega rápida. Parabéns pelo trabalho!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-purple-500 flex items-center justify-center font-bold">L</div>
+            <div>
+              <p class="font-semibold">Luciana Santos</p>
+              <p class="text-white/70 text-sm">Cliente desde 2018</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Comprei filtros e óleo para meu Cerato. Produto original, preço excelente e ainda ganhei dicas de manutenção. Recomendo!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-orange-500 flex items-center justify-center font-bold">F</div>
+            <div>
+              <p class="font-semibold">Fernando Oliveira</p>
+              <p class="text-white/70 text-sm">Cliente desde 2023</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 novas -->
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Precisava trocar o para-choque do meu HB20. Preço justo e peça original. Ficou perfeito!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-red-500 flex items-center justify-center font-bold">J</div>
+            <div>
+              <p class="font-semibold">João Pedro</p>
+              <p class="text-white/70 text-sm">Cliente desde 2022</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Comprei correia dentada e tensor para minha Creta. Atendimento rápido e entrega no prazo."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-teal-500 flex items-center justify-center font-bold">P</div>
+            <div>
+              <p class="font-semibold">Patricia Rocha</p>
+              <p class="text-white/70 text-sm">Cliente desde 2021</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Tenho oficina e compro sempre aqui. Qualidade e atendimento impecáveis. Parceria de confiança!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-indigo-500 flex items-center justify-center font-bold">D</div>
+            <div>
+              <p class="font-semibold">Diego Mecânico</p>
+              <p class="text-white/70 text-sm">Cliente desde 2019</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Meu Sportage estava com problema na bomba d'água. Peça original e solução rápida!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-yellow-500 flex items-center justify-center font-bold">T</div>
+            <div>
+              <p class="font-semibold">Thiago Alves</p>
+              <p class="text-white/70 text-sm">Cliente desde 2020</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Comprei velas e filtros para meu Tucson. Produtos originais e ótimas orientações. Top!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-cyan-500 flex items-center justify-center font-bold">V</div>
+            <div>
+              <p class="font-semibold">Vanessa Lima</p>
+              <p class="text-white/70 text-sm">Cliente desde 2021</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">★★★★★</span><span class="text-white/70">5.0</span></div>
+          <p class="text-white/90 mb-4">"Precisava de peças urgentes para meu Soul e resolveram rápido. Excelente!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-rose-500 flex items-center justify-center font-bold">E</div>
+            <div>
+              <p class="font-semibold">Eduardo Santos</p>
+              <p class="text-white/70 text-sm">Cliente desde 2022</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <div class="glass inline-block px-8 py-6 rounded-2xl">
+          <div class="text-yellow-300 text-2xl">★★★★★</div>
+          <p class="mt-1 text-xl font-bold">4.9/5.0</p>
+          <p class="text-white/80 text-sm mt-1">Baseado em mais de 500 avaliações</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section id="catalog" class="py-16" style="background: linear-gradient(180deg,#0b2b6b 0%, #0b327b 100%);">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-10">
+        <h2 class="section-title text-3xl md:text-4xl font-extrabold">Catálogo Completo</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="glass rounded-2xl p-5 flex flex-col md:flex-row gap-4">
+        <input id="search-input" type="text" placeholder="Busque por peça, modelo ou código..." class="flex-1 rounded-xl px-4 py-3 bg-white/10 border border-white/20 placeholder-white/60 focus:outline-none">
+        <select id="brand-filter" class="rounded-xl px-4 py-3 bg-white/10 border border-white/20">
+          <option value="all">Todas as marcas</option>
+          <option value="hyundai">Hyundai</option>
+          <option value="kia">Kia</option>
+        </select>
+        <button id="search-button" class="px-6 py-3 rounded-xl cta font-semibold">Buscar</button>
+      </div>
+
+      <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        <!-- Hyundai - Motor -->
+        <div class="card rounded-2xl p-6" data-brand="hyundai">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg">Motor e Componentes</h3>
+            <img src="https://www.pngplay.com/wp-content/uploads/13/Hyundai-Logo-Free-Picture-PNG.png" alt="Hyundai" class="h-6" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          </div>
+          <ul class="text-white/90 space-y-1 text-sm">
+            <li>• Bloco do Motor Hyundai</li>
+            <li>• Cabeçote Hyundai</li>
+            <li>• Junta do Cabeçote Hyundai</li>
+            <li>• Coxim do Motor Hyundai</li>
+            <li>• Correia Dentada Hyundai</li>
+            <li>• Tensor da Correia Hyundai</li>
+            <li>• Bomba d'água Hyundai</li>
+            <li>• Velas de Ignição Hyundai</li>
+            <li>• Filtro de Óleo Hyundai</li>
+          </ul>
+          <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20peças%20de%20motor%20para%20Hyundai." class="inline-block mt-4 text-sky-200 hover:text-white">Ver detalhes →</a>
+        </div>
+
+        <!-- Hyundai - Freios -->
+        <div class="card rounded-2xl p-6" data-brand="hyundai">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg">Sistema de Freios</h3>
+            <img src="https://www.pngplay.com/wp-content/uploads/13/Hyundai-Logo-Free-Picture-PNG.png" alt="Hyundai" class="h-6" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          </div>
+          <ul class="text-white/90 space-y-1 text-sm">
+            <li>• Pastilhas de Freio Hyundai</li>
+            <li>• Discos de Freio Hyundai</li>
+            <li>• Lonas de Freio Hyundai</li>
+            <li>• Cilindro de Freio Hyundai</li>
+            <li>• Mangueiras de Freio Hyundai</li>
+            <li>• Sensor ABS Hyundai</li>
+          </ul>
+          <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20sistema%20de%20freios%20para%20Hyundai." class="inline-block mt-4 text-sky-200 hover:text-white">Ver detalhes →</a>
+        </div>
+
+        <!-- Hyundai - Suspensão -->
+        <div class="card rounded-2xl p-6" data-brand="hyundai">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg">Suspensão e Direção</h3>
+            <img src="https://www.pngplay.com/wp-content/uploads/13/Hyundai-Logo-Free-Picture-PNG.png" alt="Hyundai" class="h-6" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          </div>
+          <ul class="text-white/90 space-y-1 text-sm">
+            <li>• Amortecedores Hyundai</li>
+            <li>• Molas Hyundai</li>
+            <li>• Pivô e Terminais</li>
+            <li>• Barra Estabilizadora</li>
+          </ul>
+          <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20suspensão%20e%20direção%20para%20Hyundai." class="inline-block mt-4 text-sky-200 hover:text-white">Ver detalhes →</a>
+        </div>
+
+        <!-- Kia - Motor -->
+        <div class="card rounded-2xl p-6" data-brand="kia">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg">Motor e Componentes</h3>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Kia-logo.png" alt="Kia" class="h-6" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          </div>
+          <ul class="text-white/90 space-y-1 text-sm">
+            <li>• Bloco do Motor Kia</li>
+            <li>• Cabeçote Kia</li>
+            <li>• Junta do Cabeçote Kia</li>
+            <li>• Velas e Filtros Kia</li>
+          </ul>
+          <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20peças%20de%20motor%20para%20Kia." class="inline-block mt-4 text-sky-200 hover:text-white">Ver detalhes →</a>
+        </div>
+
+        <!-- Kia - Freios -->
+        <div class="card rounded-2xl p-6" data-brand="kia">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg">Sistema de Freios</h3>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Kia-logo.png" alt="Kia" class="h-6" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          </div>
+          <ul class="text-white/90 space-y-1 text-sm">
+            <li>• Pastilhas e Discos Kia</li>
+            <li>• Fluido e Sensores</li>
+          </ul>
+          <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20sistema%20de%20freios%20para%20Kia." class="inline-block mt-4 text-sky-200 hover:text-white">Ver detalhes →</a>
+        </div>
+
+        <!-- Kia - Carroceria -->
+        <div class="card rounded-2xl p-6" data-brand="kia">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg">Carroceria e Acessórios</h3>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Kia-logo.png" alt="Kia" class="h-6" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          </div>
+          <ul class="text-white/90 space-y-1 text-sm">
+            <li>• Para-choques</li>
+            <li>• Retrovisores</li>
+            <li>• Emblemas e Tapetes</li>
+          </ul>
+          <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20carroceria%20e%20acessórios%20para%20Kia." class="inline-block mt-4 text-sky-200 hover:text-white">Ver detalhes →</a>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <a target="_blank" href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20consultar%20sobre%20uma%20peça%20específica%20que%20não%20encontrei%20no%20catálogo." class="px-6 py-3 rounded-xl cta font-semibold lift inline-flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Não encontrou sua peça? Chame no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="pt-14 pb-10" style="background: linear-gradient(180deg,#0b327b 0%, #0b3a8a 100%);">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="font-extrabold text-xl">Auto Peças Online</h3>
+          <p class="text-white/80 mt-2">Peças originais Hyundai e Kia com qualidade garantida há mais de 15 anos.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold">Links</h4>
+          <ul class="mt-3 space-y-2 text-white/80">
+            <li><a href="#home" class="hover:text-white">Início</a></li>
+            <li><a href="#products" class="hover:text-white">Produtos</a></li>
+            <li><a href="#reviews" class="hover:text-white">Avaliações</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold">Produtos</h4>
+          <ul class="mt-3 space-y-2 text-white/80">
+            <li>Hyundai Originais</li>
+            <li>Kia Originais</li>
+            <li>Atendimento Online</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold">Contato</h4>
+          <ul class="mt-3 space-y-2 text-white/80">
+            <li>📧 contato@autopecasonline.com</li>
+            <li>📱 WhatsApp: (11) 95095-1066</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-white/15 text-center text-white/70 text-sm">
+        <p>© 2019 Auto Peças Online. Todos os direitos reservados.</p>
+        <p class="mt-1">ONLINE DISTRIBUIDORA DE AUTO PECAS E ACESSORIOS - CNPJ: 05.765.255/0001-69</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a href="https://wa.me/5511950951066?text=Olá,%20gostaria%20de%20falar%20com%20a%20Auto%20Peças%20Online!" target="_blank" class="fixed bottom-6 right-6 z-50 rounded-full cta w-14 h-14 flex items-center justify-center lift" aria-label="Falar no WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>
+  </a>
+
+  <script>
+    // Smooth scroll só para links internos
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Menu mobile toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Galeria modais
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+
+    // Busca catálogo
+    const searchInput = document.getElementById('search-input');
+    const brandFilter = document.getElementById('brand-filter');
+    const searchButton = document.getElementById('search-button');
+    const catalogGrid = document.getElementById('catalog-grid');
+
+    function filterCatalog() {
+      const term = (searchInput.value || '').toLowerCase();
+      const brand = brandFilter.value;
+      const cards = catalogGrid.querySelectorAll('[data-brand]');
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const b = card.getAttribute('data-brand');
+        const show = (brand === 'all' || brand === b) && (term === '' || text.includes(term));
+        card.style.display = show ? '' : 'none';
+      });
+    }
+    searchButton.addEventListener('click', filterCatalog);
+    searchInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') filterCatalog(); });
+    brandFilter.addEventListener('change', filterCatalog);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ef9d45a25b23c0',t:'MTc1NTE2NTcyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
